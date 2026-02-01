@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auditoria Verde</title>
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#0f172a;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .box{
+      background:#1e293b;
+      padding:40px;
+      border-radius:12px;
+      text-align:center;
+      width:90%;
+      max-width:500px;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+    h1{
+      color:#22c55e;
+      margin-bottom:10px;
+    }
+    input, select{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:none;
+      border-radius:6px;
+    }
+    button{
+      background:#22c55e;
+      color:black;
+      padding:12px;
+      width:100%;
+      border:none;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    #relatorio{
+      margin-top:20px;
+      font-weight:bold;
+      font-size:18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Auditoria Verde</h1>
+    <p>Diagnóstico Ambiental Automático</p>
+
+    <input type="text" id="empresa" placeholder="Nome da empresa" />
+    <select id="atividade">
+      <option value="">Tipo de atividade</option>
+      <option value="restaurante">Restaurante</option>
+      <option value="escritorio">Escritório</option>
+      <option value="loja">Loja</option>
+    </select>
+    <input type="number" id="energia" placeholder="Consumo de energia (kWh)" />
+    <input type="number" id="agua" placeholder="Consumo de água (litros)" />
+    <input type="number" id="residuos" placeholder="Resíduos gerados (kg)" />
+    <button onclick="gerarRelatorio()">Gerar Diagnóstico</button>
+
+    <div id="relatorio"></div>
+  </div>
+
+  <script>
+    function gerarRelatorio(){
+      let empresa = document.getElementById("empresa").value;
+      let atividade = document.getElementById("atividade").value;
+      let energia = parseFloat(document.getElementById("energia").value);
+      let agua = parseFloat(document.getElementById("agua").value);
+      let residuos = parseFloat(document.getElementById("residuos").value);
+
+      if(!empresa || !atividade || isNaN(energia) || isNaN(agua) || isNaN(residuos)){
+        alert("Preencha todos os campos corretamente!");
+        return;
+      }
+
+      let pontuacao = 100;
+      if(energia > 300) pontuacao -= 30;
+      if(agua > 500) pontuacao -= 30;
+      if(residuos > 50) pontuacao -= 40;
+
+      let resultado = "";
+      if(pontuacao >= 80){
+        resultado = "Excelente nível de sustentabilidade! 🌿";
+      } else if(pontuacao >= 50){
+        resultado = "Nível médio. Pode melhorar ♻️";
+      } else {
+        resultado = "Alto impacto ambiental. Precisa melhorar 🚨";
+      }
+
+      document.getElementById("relatorio").innerHTML =
+        `<p><strong>${empresa} (${atividade})</strong></p>
+         <p>Pontuação: ${pontuacao}</p>
+         <p>${resultado}</p>`;
+    }
+  </script>
+</body>
+</html>
